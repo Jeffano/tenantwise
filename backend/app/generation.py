@@ -78,8 +78,7 @@ async def stream_answer(question: str, chunks: list[Chunk], model: str,
     s = get_settings()
     async with client().messages.stream(
         model=model,
-        max_tokens=s.max_output_tokens,
-        temperature=0,  # deterministic answers make evals and caching meaningful
+        max_tokens=s.max_output_tokens, # deterministic answers make evals and caching meaningful
         system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": build_user_message(question, chunks)}],
     ) as stream:

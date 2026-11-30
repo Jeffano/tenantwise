@@ -1,3 +1,6 @@
+from bs4 import BeautifulSoup
+
+from ingestion.ingest import statute_lines
 from ingestion.parsers import clean_lines, parse_headed_page, parse_statute, split_long
 
 SAMPLE = """PART VII
@@ -9,6 +12,24 @@ Same
 Section Amendments with date in force (d/m/y)
 12 month rule
 119 (1) A landlord who is lawfully entitled to increase the rent charged to a tenant for a rental unit may do so only if at least 12 months have elapsed.
+"""
+
+# Regulation style numbering, plus a list item (3.) whose number is higher than its
+# section (2.). It must stay inside section 2, not become a fake section 3.
+REG_SAMPLE = """PART I
+GENERAL
+Definitions
+1. (1) In this Regulation,
+"capital expenditure" means an expenditure.
+Rent deposit
+1.1 (1) A landlord may require a deposit.
+Exemptions
+2. (1) The following are exempt:
+1. Units in a building with a mortgage.
+2. Units owned by a non profit.
+3. Units in a care home.
+Notice of rent increase
+9. A notice of rent increase shall be in a form approved by the Board.
 """
 
 
@@ -34,8 +55,6 @@ def test_headed_page():
     assert [c.section_ref for c in chunks] == ["Ontario.ca rent increases: Rent increase guideline",
                                                "Ontario.ca rent increases: Exemptions"]
 
-from bs4 import BeautifulSoup
-from ingestion.ingest import statute_lines
 
 def test_section_numbers_in_their_own_tags_are_joined():
     html = "<main>" + "".join(
@@ -46,3 +65,12 @@ def test_section_numbers_in_their_own_tags_are_joined():
     chunks = parse_statute(lines, "RTA")
     assert len(chunks) == 60
     assert chunks[16].section_ref == "RTA s. 116"
+
+
+def test_regulation_numbers_with_period_and_inner_lists():
+    chunks = parse_statute(clean_lines(REG_SAMPLE), "O. Reg. 516/06")
+    assert [c.section_ref for c in chunks] == [
+        "O. Reg. 516/06 s. 1", "O. Reg. 516/06 s. 1.1", "O. Reg. 516/06 s. 2", "O. Reg. 516/06 s. 9"]
+    assert "2. Units owned by" in chunks[2].text        # lower numbered list item stayed in section 2
+    assert "3. Units in a care home" in chunks[2].text  # higher numbered list item stayed too
+    assert chunks[3].heading_path.endswith("Notice of rent increase")

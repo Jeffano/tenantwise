@@ -13,6 +13,9 @@ from app.config import get_settings
 _PII_PATTERNS = [
     (re.compile(r"[\w.+]+@[\w]+(?:\.[\w]+)+"), "[EMAIL]"),
     (re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b"), "[PHONE]"),
+    # Social Insurance Numbers (9 digits) from rental applications. This must run after
+    # the phone pattern, otherwise it would match the first 9 digits of a 10 digit phone number.
+    (re.compile(r"\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b"), "[SIN]"),
     (re.compile(r"\b[A-Za-z]\d[A-Za-z][ ]?\d[A-Za-z]\d\b"), "[POSTAL_CODE]"),
     (re.compile(
         r"\b\d{1,5}\s+(?:[A-Za-z0-9']+\s){1,4}"

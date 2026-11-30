@@ -32,3 +32,10 @@ def test_tag_injection_is_stripped():
 
 def test_normalization_makes_cache_keys_stable():
     assert normalize_question("  Can my landlord RAISE rent?? ") == normalize_question("can my landlord raise rent")
+
+
+def test_redacts_sin_but_not_phone_or_rent():
+    out = redact_pii("My SIN is 123 456 789, call 416-555-0199, rent is $1,800.")
+    assert "123 456 789" not in out and "[SIN]" in out
+    assert "[PHONE]" in out          # phone stays a phone, not a SIN
+    assert "$1,800" in out           # ordinary amounts are untouched
