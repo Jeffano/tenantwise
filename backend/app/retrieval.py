@@ -6,13 +6,32 @@ Why RRF: it merges ranked lists using only positions, so we never have to calibr
 cosine similarity against ts_rank scores, which live on different scales.
 Why OR keywords: plainto_tsquery ANDs every word, so a long natural question almost never
 matches. Replacing & with | makes it "match any important word" and lets ts_rank_cd sort.
+Why domain stopwords: "landlord" and "tenant" appear in almost every chunk, so with OR
+matching they let long, repetitive sections outrank the short section that answers the question.
 """
 import asyncio
+import re
 from dataclasses import dataclass, asdict
 
 from app import db
 from app.config import get_settings
 from app.embeddings import embed_query
+
+_PLACEHOLDER = re.compile(r"\[[A-Z_]+\]")
+_DOMAIN_STOPWORDS = {"landlord", "landlords", "tenant", "tenants"}
+
+
+def clean_for_search(question: str) -> str:
+    """Remove PII placeholders such as [ADDRESS] so they do not skew retrieval."""
+    return " ".join(_PLACEHOLDER.sub(" ", question).split())
+
+
+def keyword_text(question: str) -> str:
+    """Keyword query without domain stopwords. Keeps identifiers like N12 and 48.1."""
+    words = re.findall(r"\w+(?:\.\w+)*", question)
+    kept = [w for w in words if w.lower() not in _DOMAIN_STOPWORDS]
+    return " ".join(kept) or question
+
 
 HYBRID_SQL = """
 WITH vec AS (
@@ -85,10 +104,12 @@ class RetrievalResult:
 async def retrieve(question: str, k: int | None = None, mode: str = "hybrid") -> RetrievalResult:
     s = get_settings()
     k = k or s.top_k
+    cleaned = clean_for_search(question)
     # The embedding model is synchronous CPU work; run it off the event loop.
-    emb = await asyncio.to_thread(embed_query, question)
+    emb = await asyncio.to_thread(embed_query, cleaned)
     sql = HYBRID_SQL if mode == "hybrid" else VECTOR_ONLY_SQL
-    params = {"emb": emb, "q": question, "n": s.candidates_per_search, "k": k, "rrf_k": s.rrf_k}
+    params = {"emb": emb, "q": keyword_text(cleaned), "n": s.candidates_per_search,
+              "k": k, "rrf_k": s.rrf_k}
     async with db.pool().connection() as conn:
         rows = await (await conn.execute(sql, params)).fetchall()
         # The top vector similarity may belong to a chunk RRF ranked lower, so fetch it directly.

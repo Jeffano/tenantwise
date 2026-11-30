@@ -18,16 +18,16 @@ class Settings(BaseSettings):
     ip_hash_salt: str = "change-me"
 
     # Models. Kept in config so you can swap models without touching code.
-    small_model: str = "claude-haiku-4-5"
+    small_model: str = "claude-haiku-5-5"
     large_model: str = "claude-sonnet-5-5"
     judge_model: str = "claude-sonnet-5-5"
     max_output_tokens: int = 600
 
     # Prices in USD per million tokens. Check Anthropic's pricing page and update.
-    small_input_price: float = 1.0
-    small_output_price: float = 5.0
-    large_input_price: float = 3.0
-    large_output_price: float = 15.0
+    small_input_price: float = 0.10
+    small_output_price: float = 0.50
+    large_input_price: float = 2.0
+    large_output_price: float = 10.0
 
     # Embeddings: small local model, so embedding costs nothing.
     embedding_model: str = "BAAI/bge-small-en-v1.5"

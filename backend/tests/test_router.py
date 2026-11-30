@@ -1,4 +1,4 @@
-from app.retrieval import Chunk
+from app.retrieval import Chunk, clean_for_search, keyword_text
 from app.router import route
 
 
@@ -21,10 +21,12 @@ def test_multi_part_escalates():
     assert d.tier == "large" and "multi_part" in d.reason
 
 
-def test_cross_reference_escalates():
-    chunks = [chunk("RTA s. 48", 0.032), chunk("RTA s. 48.1", 0.031), chunk("RTA s. 49", 0.030)]
-    assert "cross_reference" in route("What about my N12?", chunks).reason
-
-
 def test_force_overrides():
     assert route("anything", [], force="large").tier == "large"
+
+
+def test_search_text_drops_placeholders_and_domain_stopwords():
+    out = keyword_text(clean_for_search(
+        "I live at [ADDRESS]. Can my landlord ban pets? What about N12 and s. 48.1?"))
+    assert "ADDRESS" not in out and "landlord" not in out
+    assert "pets" in out and "N12" in out and "48.1" in out

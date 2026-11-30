@@ -11,8 +11,9 @@ from dataclasses import dataclass
 MAX_WORDS = 450        # roughly 600 tokens
 TARGET_WORDS = 300     # window size when we must split
 
-# e.g. "116 (1) A landlord shall not..." or "48.1 A landlord shall..." at the start of a line
-_SECTION_START = re.compile(r"^(\d{1,3}(?:\.\d{1,2})?)\s+(?:\(1\)\s+)?(?=[A-Z“\"(])")
+# Act style: "116 (1) A landlord..." or "48.1 A landlord..."
+# Regulation style: "9. (1) A notice..." (a period after whole section numbers)
+_SECTION_START = re.compile(r"^(\d{1,3}(?:\.\d{1,2})?)(\.?)\s+(?:\(1\)\s+)?(?=[A-Z“\"(])")
 _PART = re.compile(r"^PART\s+([IVXLC]+(?:\.\d+)?)\b", re.IGNORECASE)
 _NOISE = re.compile(
     r"^(Section Amendments with date in force|Skip to|Français|Print|Download|Versions|"
@@ -44,6 +45,12 @@ def clean_lines(text: str) -> list[str]:
 def _is_headnote(line: str) -> bool:
     return (len(line) < 110 and not line.endswith((".", ";", ":", ","))
             and not _SECTION_START.match(line) and not line.startswith("("))
+
+
+def _num(ref: str) -> tuple[int, int]:
+    """'8.10' -> (8, 10), so section numbers compare correctly ('8.10' comes after '8.9')."""
+    major, _, minor = ref.partition(".")
+    return int(major), int(minor) if minor else 0
 
 
 def split_long(text: str, max_words: int = MAX_WORDS, target: int = TARGET_WORDS) -> list[str]:
@@ -97,6 +104,12 @@ def parse_statute(lines: list[str], ref_prefix: str) -> list[RawChunk]:
             i += 2 if title else 1
             continue
         m_sec = _SECTION_START.match(line)
+        # "3. Assistance with feeding." inside a section is a numbered list item, not a new section.
+        # A real regulation section has a higher number AND either a title line above it or a "(1)".
+        if m_sec and m_sec.group(2) == "." and current_num and (
+                _num(m_sec.group(1)) <= _num(current_num)
+                or not (pending_headnote or "(1)" in line[:12])):
+            m_sec = None
         if m_sec:
             flush()
             current_num = m_sec.group(1)

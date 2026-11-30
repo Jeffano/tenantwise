@@ -99,7 +99,7 @@ def cache_key(item, strategy, retrieval_mode) -> str:
 async def judge(question, answer, chunks, key_facts) -> dict:
     sources = "\n\n".join(f"[{i}] {c.section_ref}\n{c.text}" for i, c in enumerate(chunks, start=1))
     msg = await client().messages.create(
-        model=get_settings().judge_model, max_tokens=300, temperature=0,
+        model=get_settings().judge_model, max_tokens=2000,
         messages=[{"role": "user", "content": JUDGE_PROMPT.format(
             sources=sources, question=question, answer=answer, key_facts=json.dumps(key_facts))}],
     )

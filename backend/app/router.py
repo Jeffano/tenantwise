@@ -36,11 +36,6 @@ def route(question: str, chunks: list[Chunk], force: str | None = None) -> Route
         reasons.append("multi_part")
     if len(_SCENARIO.findall(question)) >= 2:
         reasons.append("scenario_with_specifics")
-    if chunks:
-        top = chunks[0].rrf
-        close = {c.section_ref for c in chunks if top and c.rrf >= 0.8 * top}
-        if len(close) >= 3:
-            reasons.append("cross_reference")
     if len(question.split()) > 80:
         reasons.append("long_question")
 

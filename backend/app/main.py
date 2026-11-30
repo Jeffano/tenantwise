@@ -19,7 +19,7 @@ from app import db, store
 from app.config import get_settings
 from app.embeddings import warm_up
 from app.generation import GenerationState, stream_answer
-from app.guardrails import (client_hash, is_in_scope, question_hash, redact_pii,
+from app.guardrails import (NOT_COVERED, client_hash, is_in_scope, question_hash, redact_pii,
                             validate_citations, validate_question)
 from app.retrieval import get_section, retrieve
 from app.router import route
@@ -164,7 +164,7 @@ async def ask(body: AskRequest, request: Request):
         # 5. Deterministic citation check, then cache only answers that pass it.
         valid, cited = validate_citations(state.text, len(result.chunks))
         citations = public_citations(result.chunks, cited)
-        if valid and cited:
+        if valid and cited and NOT_COVERED.lower() not in state.text.lower():
             await store.put_cached(qhash, state.text, citations, decision.model)
 
         u = state.usage
