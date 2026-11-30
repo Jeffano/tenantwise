@@ -84,9 +84,14 @@ jobs:
           path: backend/evals/.cache
           key: eval-cache-${{ hashFiles('backend/app/**', 'backend/evals/golden_set.jsonl') }}
           restore-keys: eval-cache-
-      - name: Full LLM eval (gated)
+            - name: Full LLM eval (gated)
         if: steps.changes.outputs.llm == 'true'
-        run: python -m evals.run_evals --mode full --strategy routed
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::ANTHROPIC_API_KEY secret not set, skipping the full LLM eval."
+            exit 0
+          fi
+          python -m evals.run_evals --mode full --strategy routed
       - uses: actions/upload-artifact@v4
         if: always() && steps.changes.outputs.llm == 'true'
         with: { name: full-eval-report, path: backend/evals/reports/ }
