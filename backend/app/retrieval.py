@@ -20,6 +20,28 @@ from app.embeddings import embed_query
 _PLACEHOLDER = re.compile(r"\[[A-Z_]+\]")
 _DOMAIN_STOPWORDS = {"landlord", "landlords", "tenant", "tenants"}
 
+# LTB form names never appear in the Act. Map each to the Act's own wording so
+# both keyword and vector search can find the section that governs the form.
+_FORM_TERMS = {
+    "n4": "non-payment of rent notice of termination",
+    "n5": "undue damage substantial interference reasonable enjoyment notice of termination",
+    "n12": "landlord or purchaser personally requires unit residential occupation notice of termination",
+    "n13": "demolition conversion repairs renovations notice of termination",
+    "t2": "tenant application landlord breached tenant rights",
+    "t6": "tenant application maintenance repairs",
+}
+_FORM = re.compile(r"\b([NT]\d{1,2})\b", re.IGNORECASE)
+
+
+def expand_form_names(question: str) -> str:
+    """Append the legal wording for any LTB form names in the question."""
+    extra = []
+    for name in _FORM.findall(question):
+        term = _FORM_TERMS.get(name.lower())
+        if term and term not in extra:
+            extra.append(term)
+    return f"{question} ({'; '.join(extra)})" if extra else question
+
 
 def clean_for_search(question: str) -> str:
     """Remove PII placeholders such as [ADDRESS] so they do not skew retrieval."""
@@ -104,7 +126,7 @@ class RetrievalResult:
 async def retrieve(question: str, k: int | None = None, mode: str = "hybrid") -> RetrievalResult:
     s = get_settings()
     k = k or s.top_k
-    cleaned = clean_for_search(question)
+    cleaned = expand_form_names(clean_for_search(question))
     # The embedding model is synchronous CPU work; run it off the event loop.
     emb = await asyncio.to_thread(embed_query, cleaned)
     sql = HYBRID_SQL if mode == "hybrid" else VECTOR_ONLY_SQL

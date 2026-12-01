@@ -64,6 +64,13 @@ Measured so far: Haiku answer about $0.0008, Sonnet answer about $0.010 to $0.01
 4. The mortgage question still passes the scope check after the regulation reingest. Tune with the scope sweep over about 10 out of scope questions.
 5. Latency is mostly thinking tokens; lowering thinking effort for simple questions is a candidate optimization to measure.
 6. Scenario questions (s001, s002) are genuine retrieval misses.
+7. LTB form names (N4, N5, N12, N13) never appear in the Act, so "What is an N4" does not retrieve RTA s. 59. Candidate fix: map form names to their legal terms before searching, measured with the retrieval eval.
+8. Part titles are missing from heading paths (they show only "Part V", "Part V.1"). Co-operative housing rules in Part V.1 (for example s. 94.4, which still uses a 14 day non-payment period) are indistinguishable from ordinary tenant rules (s. 59, now 7 days). Fix: capture Part titles in the parser.
+9. Not yet in force amendments are stored with current law (for example the "Note: On a day to be named by proclamation" block in RTA s. 50, marked "not in force"). Fix: drop or label these blocks in the parser, with a test.
+10. A cross heading for the next group of sections is attached to the end of the previous section (RTA s. 125 ends with "Landlord Application for Rent Increase").
+11. Law changes: RTA s. 59 was amended in 2025 (in force 21/09/2026). The N4 termination date is now no earlier than the 7th day after notice, not the 14th. The golden set reflects the current text; model memory may not.
+
+Golden set: 60 items (40 standard, 10 scenario, 10 out of scope). Labels were drafted, then verified against the full section text for RTA s. 6.1, 30, 37, 38, 47.1, 49, 49.1, 50, 53, 54, 57, 59, 62, 64, 125 and 130. Verification found three substantive errors in the draft (s. 49 has no one year requirement and applies only to buildings with three or fewer units; N4 timing changed from 14 to 7 days).
 
 ## Remaining phases
 

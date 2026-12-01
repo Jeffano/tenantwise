@@ -1,5 +1,5 @@
 {
-  "retrieval_hit_rate_min": 0.55,
+  "retrieval_hit_rate_min": 0.87,
   "max_hit_rate_drop": 0.03,
   "faithfulness_min": 0.90,
   "key_fact_coverage_min": 0.80,
