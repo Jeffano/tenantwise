@@ -8,6 +8,7 @@ const EXAMPLES = [
   "Can my landlord enter my unit without telling me?",
   "My landlord gave me an N12. Am I owed compensation?",
   "Is a no pets clause in my lease enforceable?",
+  "My heat stopped working in January. What are my landlord's obligations?",
 ];
 
 type Status = "idle" | "streaming" | "done" | "error";
