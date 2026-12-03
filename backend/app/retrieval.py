@@ -79,7 +79,7 @@ kw AS (
     ) k
 )
 SELECT c.id, c.section_ref, c.heading_path, c.url, c.text, s.title AS source_title,
-       COALESCE(1.0 / (%(rrf_k)s + vec.r), 0) + COALESCE(1.0 / (%(rrf_k)s + kw.r), 0) AS rrf,
+       COALESCE(1.0 / (%(rrf_k)s + vec.r), 0) + %(kw_w)s * COALESCE(1.0 / (%(rrf_k)s + kw.r), 0) AS rrf,
        vec.sim AS similarity
 FROM chunks c
 JOIN sources s ON s.id = c.source_id
@@ -131,7 +131,7 @@ async def retrieve(question: str, k: int | None = None, mode: str = "hybrid") ->
     emb = await asyncio.to_thread(embed_query, cleaned)
     sql = HYBRID_SQL if mode == "hybrid" else VECTOR_ONLY_SQL
     params = {"emb": emb, "q": keyword_text(cleaned), "n": s.candidates_per_search,
-              "k": k, "rrf_k": s.rrf_k}
+              "k": k, "rrf_k": s.rrf_k, "kw_w": s.keyword_weight}
     async with db.pool().connection() as conn:
         rows = await (await conn.execute(sql, params)).fetchall()
         # The top vector similarity may belong to a chunk RRF ranked lower, so fetch it directly.
