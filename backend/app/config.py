@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     # Web
     allowed_origins: str = "http://localhost:3000"
 
-    prompt_version: str = "v1"
+    prompt_version: str = "v2"
 
 
 @lru_cache

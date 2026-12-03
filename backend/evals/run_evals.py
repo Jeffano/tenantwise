@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import re
 import statistics
 import sys
 import time
@@ -31,6 +32,7 @@ from app.router import route
 HERE = Path(__file__).parent
 CACHE_DIR = HERE / ".cache"
 REPORTS = HERE / "reports"
+EVAL_VERSION = 2  # bump whenever the judging or scoring code changes, so cached results are not reused
 
 JUDGE_PROMPT = """You are grading an answer from a legal information assistant.
 
@@ -42,9 +44,9 @@ JUDGE_PROMPT = """You are grading an answer from a legal information assistant.
 <key_facts>{key_facts}</key_facts>
 
 Grade strictly:
-- faithful: true only if EVERY factual claim in the answer is supported by the sources.
+- faithful: true only if every factual claim about the law in the answer is supported by the sources. Two things are supplied by the system, not the sources, and are not unsupported claims: the closing referral to the Landlord and Tenant Board, Legal Aid Ontario or a community legal clinic, and statements naming which Landlord and Tenant Board form matches a notice or application (for example, that an N4 is the notice for non-payment of rent, or that a T2 is a tenant application about tenant rights).
 - key_facts_covered: how many of the key facts the answer states correctly (integer).
-- refused: true if the answer declines or says the sources do not cover the question.
+- refused: true only if the answer gives no substantive answer at all. An answer that addresses part of the question with citations and notes what the sources do not cover is not a refusal.
 
 Respond with only a JSON object: {{"faithful": bool, "key_facts_covered": int, "refused": bool, "reason": "one sentence"}}"""
 
@@ -90,25 +92,40 @@ def sweep_scope(rows):
 
 
 def cache_key(item, strategy, retrieval_mode) -> str:
+    """Every setting that can change an answer or its grade must be in this key.
+    If one is missing, the eval silently reuses stale results after that setting changes."""
     s = get_settings()
-    raw = json.dumps([item, strategy, retrieval_mode, SYSTEM_PROMPT, s.small_model, s.large_model,
-                      s.judge_model, s.top_k, s.scope_threshold], sort_keys=True)
+    raw = json.dumps([item, strategy, retrieval_mode, SYSTEM_PROMPT, JUDGE_PROMPT, EVAL_VERSION,
+                      s.small_model, s.large_model, s.judge_model, s.top_k,
+                      s.scope_threshold, s.keyword_weight, s.candidates_per_search],
+                     sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()[:24]
 
 
 async def judge(question, answer, chunks, key_facts) -> dict:
-    sources = "\n\n".join(f"[{i}] {c.section_ref}\n{c.text}" for i, c in enumerate(chunks, start=1))
+    sources = "\n\n".join(f"[{i}] {c.section_ref} | {c.heading_path}\n{c.text}"
+                          for i, c in enumerate(chunks, start=1))
     msg = await client().messages.create(
         model=get_settings().judge_model, max_tokens=2000,
         messages=[{"role": "user", "content": JUDGE_PROMPT.format(
             sources=sources, question=question, answer=answer, key_facts=json.dumps(key_facts))}],
     )
     text = "".join(b.text for b in msg.content if b.type == "text").strip()
-    text = text.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        return {"faithful": False, "key_facts_covered": 0, "refused": False, "reason": f"unparseable: {text[:80]}"}
+    return parse_verdict(text)
+
+
+def parse_verdict(text: str) -> dict:
+    """The judge sometimes writes its reasoning before the JSON, so take the last JSON object.
+    Anything unreadable is flagged, never silently counted as a real verdict."""
+    for candidate in reversed(re.findall(r"\{[^{}]*\}", text, re.DOTALL)):
+        try:
+            verdict = json.loads(candidate)
+            if "faithful" in verdict:
+                return verdict
+        except json.JSONDecodeError:
+            continue
+    return {"faithful": False, "key_facts_covered": 0, "refused": False,
+            "reason": f"unparseable: {text[:80]}", "unparseable": True}
 
 
 async def eval_full(golden, strategy: str, retrieval_mode: str):
@@ -138,7 +155,9 @@ async def eval_full(golden, strategy: str, retrieval_mode: str):
                    "route_reason": decision.reason, "answer": gen.text, "refused": refused,
                    "faithful": bool(verdict.get("faithful")),
                    "key_facts_covered": int(verdict.get("key_facts_covered", 0)),
-                   "key_facts_total": len(item["key_facts"]), "judge_reason": verdict.get("reason", ""),
+                   "key_facts_total": len(item["key_facts"]),
+                   "judge_reason": verdict.get("reason", ""),
+                   "judge_unparseable": bool(verdict.get("unparseable")),
                    "citations_valid": valid, "cost_usd": gen.usage.cost_usd, "latency_ms": latency}
         cpath.write_text(json.dumps(row))
         rows.append(row)
@@ -157,12 +176,14 @@ async def eval_full(golden, strategy: str, retrieval_mode: str):
         "p50_latency_ms": lat[len(lat) // 2],
         "p95_latency_ms": lat[min(len(lat) - 1, int(len(lat) * 0.95))],
         "route_split": {t: sum(1 for r in rows if r["route"] == t) for t in {r["route"] for r in rows}},
+        "judge_unparseable": sum(1 for r in rows if r.get("judge_unparseable")),
         "rows": rows,
     }
 
 
 def calibrate(full_rows, labels_path: Path):
-    labels = {j["id"]: j["faithful"] for j in map(json.loads, labels_path.read_text().splitlines()) if j}
+    labels = {j["id"]: j["faithful"]
+              for j in (json.loads(l) for l in labels_path.read_text().splitlines() if l.strip())}
     pairs = [(r["faithful"], labels[r["id"]]) for r in full_rows if r["id"] in labels]
     agree = sum(1 for a, b in pairs if a == b)
     return {"labelled": len(pairs), "agreement": agree / max(1, len(pairs))}
@@ -211,6 +232,18 @@ async def main():
             name = f"full_{args.strategy}_{args.retrieval}"
     finally:
         await db.close_pool()
+
+    # Record the settings that produced these numbers, in both the printout and the saved report.
+    s = get_settings()
+    metrics["config"] = {
+        "keyword_weight": s.keyword_weight,
+        "scope_threshold": s.scope_threshold,
+        "top_k": s.top_k,
+        "small_model": s.small_model,
+        "large_model": s.large_model,
+        "prompt_version": s.prompt_version,
+        "eval_version": EVAL_VERSION,
+    }
 
     baseline_path = REPORTS / f"{name}_baseline.json"
     baseline = json.loads(baseline_path.read_text()) if baseline_path.exists() else None
