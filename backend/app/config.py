@@ -38,7 +38,8 @@ class Settings(BaseSettings):
     candidates_per_search: int = 20   # results from each of vector and keyword search
     top_k: int = 6                    # chunks passed to the LLM
     rrf_k: int = 60                   # standard Reciprocal Rank Fusion constant
-    scope_threshold: float = 0.55     # tune with: python -m evals.run_evals --mode retrieval
+    keyword_weight: float = 0.3       # weight of keyword ranks in RRF; tune with the retrieval eval
+    scope_threshold: float = 0.60     # tune with: python -m evals.run_evals --mode retrieval
 
     # Cost and abuse controls
     rate_limit_per_hour: int = 20
@@ -48,7 +49,7 @@ class Settings(BaseSettings):
     # Web
     allowed_origins: str = "http://localhost:3000"
 
-    prompt_version: str = "v1"
+    prompt_version: str = "v2"
 
 
 @lru_cache

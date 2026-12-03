@@ -1,4 +1,4 @@
-from app.retrieval import Chunk, clean_for_search, keyword_text
+from app.retrieval import Chunk, clean_for_search, keyword_text, expand_form_names
 from app.router import route
 
 
@@ -30,3 +30,8 @@ def test_search_text_drops_placeholders_and_domain_stopwords():
         "I live at [ADDRESS]. Can my landlord ban pets? What about N12 and s. 48.1?"))
     assert "ADDRESS" not in out and "landlord" not in out
     assert "pets" in out and "N12" in out and "48.1" in out
+
+def test_form_names_are_expanded_to_legal_terms():
+    assert "non-payment of rent" in expand_form_names("What is an N4?")
+    assert "repairs renovations" in expand_form_names("I got an n13 notice")
+    assert expand_form_names("Can my landlord raise rent?") == "Can my landlord raise rent?"

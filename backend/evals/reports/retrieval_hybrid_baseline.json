@@ -1,0 +1,905 @@
+{
+  "hit_rate": 0.92,
+  "mrr": 0.7563333333333334,
+  "scope_accuracy": 0.8666666666666667,
+  "misses": [
+    {
+      "id": "q016",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.7205485320254726,
+      "retrieved": [
+        "LTB brochure: Maintenance: Do not withhold rent",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "Renting in Ontario: Eviction for personal use",
+        "RTA s. 70",
+        "RTA s. 94",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition"
+      ]
+    },
+    {
+      "id": "q025",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.7364895657909486,
+      "retrieved": [
+        "RTA s. 41",
+        "Renting in Ontario: Eviction rules",
+        "Renting in Ontario: Bad faith evictions",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 92",
+        "RTA s. 39"
+      ]
+    },
+    {
+      "id": "q033",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.6839301789978203,
+      "retrieved": [
+        "RTA s. 161",
+        "RTA s. 166",
+        "RTA s. 158",
+        "LTB brochure: Maintenance: Maintain the rental property",
+        "RTA s. 41",
+        "RTA s. 42"
+      ]
+    },
+    {
+      "id": "s008",
+      "category": "scenario",
+      "rank": null,
+      "top_similarity": 0.7149422338639473,
+      "retrieved": [
+        "RTA s. 6.1",
+        "Renting in Ontario: Eviction for personal use",
+        "RTA s. 86",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 100",
+        "Ontario.ca rent increases: New units in existing houses"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "q001",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8560208082199097,
+      "retrieved": [
+        "RTA s. 116",
+        "RTA s. 121",
+        "O. Reg. 516/06 s. 32",
+        "Ontario.ca rent increases: Rules for rent increase",
+        "RTA s. 150",
+        "Ontario.ca rent increases: A sample calculation of a rent increase"
+      ]
+    },
+    {
+      "id": "q002",
+      "category": "standard",
+      "rank": 5,
+      "top_similarity": 0.8650028705596924,
+      "retrieved": [
+        "Ontario.ca rent increases: Rent increase guideline",
+        "O. Reg. 516/06 s. 33",
+        "O. Reg. 516/06 s. 32",
+        "RTA s. 121",
+        "Ontario.ca rent increases: Rules for rent increase",
+        "Ontario.ca rent increases: A sample calculation of a rent increase"
+      ]
+    },
+    {
+      "id": "q003",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7316027341725916,
+      "retrieved": [
+        "RTA s. 26",
+        "RTA s. 25",
+        "Renting in Ontario: Tenant\u2019s access to air conditioning",
+        "LTB brochure: Maintenance: Give notice to enter the rental unit",
+        "RTA s. 142",
+        "RTA s. 24"
+      ]
+    },
+    {
+      "id": "q004",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8145257234573364,
+      "retrieved": [
+        "Standard lease guide: 8. Rent deposit",
+        "LTB brochure: Maintenance: Repair damage",
+        "RTA s. 89",
+        "LTB brochure: Maintenance: Remedies the tenant can ask for",
+        "RTA s. 62",
+        "LTB brochure: Maintenance: Support the application"
+      ]
+    },
+    {
+      "id": "q005",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7560082448718505,
+      "retrieved": [
+        "RTA s. 106",
+        "RTA s. 106",
+        "Ontario.ca rent increases: Rules for rent increase",
+        "O. Reg. 516/06 s. 32",
+        "O. Reg. 516/06 s. 13",
+        "RTA s. 109"
+      ]
+    },
+    {
+      "id": "q006",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8099055999573722,
+      "retrieved": [
+        "Standard lease guide: 15. Additional terms",
+        "Renting in Ontario: Easy-to-understand leases",
+        "RTA s. 14",
+        "RTA s. 76",
+        "Standard lease guide: 12. Changes to the rental unit",
+        "RTA s. 22"
+      ]
+    },
+    {
+      "id": "q007",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8332454611726826,
+      "retrieved": [
+        "LTB brochure: Maintenance: Repair damage",
+        "RTA s. 54",
+        "RTA s. 34",
+        "RTA s. 20",
+        "Standard lease guide: 13. Maintenance and repairs",
+        "LTB brochure: Maintenance: Repair the rental property"
+      ]
+    },
+    {
+      "id": "q008",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7586202107626392,
+      "retrieved": [
+        "LTB brochure: Maintenance: Not interfere with vital services",
+        "RTA s. 137",
+        "LTB brochure: Maintenance: Repair the rental property",
+        "O. Reg. 516/06 s. 4",
+        "O. Reg. 516/06 s. 16",
+        "LTB brochure: Maintenance: Keep the unit clean"
+      ]
+    },
+    {
+      "id": "q009",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7370116710662842,
+      "retrieved": [
+        "Standard lease guide: 14. Assignment and subletting",
+        "RTA s. 97",
+        "RTA s. 143",
+        "RTA s. 99",
+        "RTA s. 98",
+        "RTA s. 134"
+      ]
+    },
+    {
+      "id": "q010",
+      "category": "standard",
+      "rank": 3,
+      "top_similarity": 0.7378816037460318,
+      "retrieved": [
+        "Renting in Ontario: Eviction rules",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "Renting in Ontario: Eviction for personal use",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "RTA s. 83",
+        "Renting in Ontario: Bad faith evictions"
+      ]
+    },
+    {
+      "id": "q011",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7381407774603022,
+      "retrieved": [
+        "Standard lease guide: 8. Rent deposit",
+        "RTA s. 106",
+        "LTB brochure: Maintenance: Remedies the tenant can ask for",
+        "Standard lease guide: 9. Key deposit",
+        "RTA s. 107",
+        "RTA s. 105"
+      ]
+    },
+    {
+      "id": "q012",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8093361854553223,
+      "retrieved": [
+        "RTA s. 109",
+        "O. Reg. 516/06 s. 9",
+        "LTB brochure: Maintenance: Support the application",
+        "LTB brochure: Maintenance: Support the application",
+        "LTB brochure: Maintenance: Inform the landlord",
+        "RTA s. 106"
+      ]
+    },
+    {
+      "id": "q013",
+      "category": "standard",
+      "rank": 2,
+      "top_similarity": 0.7586427927017212,
+      "retrieved": [
+        "RTA s. 58",
+        "RTA s. 108",
+        "RTA s. 109",
+        "RTA s. 107",
+        "RTA s. 42",
+        "LTB brochure: Maintenance: Give notice to enter the rental unit"
+      ]
+    },
+    {
+      "id": "q014",
+      "category": "standard",
+      "rank": 2,
+      "top_similarity": 0.7315714795334042,
+      "retrieved": [
+        "Renting in Ontario: Easy-to-understand leases",
+        "Standard lease guide: 4. Term of tenancy agreement",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "LTB brochure: Maintenance: Do not withhold rent",
+        "RTA s. 58",
+        "Renting in Ontario: Eviction for personal use"
+      ]
+    },
+    {
+      "id": "q015",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8158636202893498,
+      "retrieved": [
+        "RTA s. 44",
+        "RTA s. 47",
+        "RTA s. 58",
+        "LTB brochure: Maintenance: Give the tenant a notice to end the tenancy",
+        "RTA s. 38",
+        "RTA s. 47.1"
+      ]
+    },
+    {
+      "id": "q016",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.7205485320254726,
+      "retrieved": [
+        "LTB brochure: Maintenance: Do not withhold rent",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "Renting in Ontario: Eviction for personal use",
+        "RTA s. 70",
+        "RTA s. 94",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition"
+      ]
+    },
+    {
+      "id": "q017",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8227939816958926,
+      "retrieved": [
+        "RTA s. 24",
+        "RTA s. 35",
+        "Standard lease guide: 12. Changes to the rental unit",
+        "RTA s. 31",
+        "O. Reg. 516/06 s. 17",
+        "RTA s. 26"
+      ]
+    },
+    {
+      "id": "q018",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7388368844986014,
+      "retrieved": [
+        "RTA s. 23",
+        "RTA s. 235",
+        "RTA s. 36",
+        "RTA s. 22",
+        "RTA s. 29",
+        "Standard lease guide: If you have questions"
+      ]
+    },
+    {
+      "id": "q019",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8166971206665039,
+      "retrieved": [
+        "RTA s. 26",
+        "RTA s. 27",
+        "RTA s. 6.1",
+        "RTA s. 1.2",
+        "LTB brochure: Maintenance: Give notice to enter the rental unit",
+        "RTA s. 142"
+      ]
+    },
+    {
+      "id": "q020",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.6180801575803806,
+      "retrieved": [
+        "LTB brochure: Maintenance: Maintain the rental property",
+        "O. Reg. 516/06 s. 47",
+        "LTB brochure: Maintenance: Table of Contents",
+        "LTB brochure: Maintenance: Inform the tenant of the problem",
+        "Standard lease guide: 13. Maintenance and repairs",
+        "LTB brochure: Maintenance: If the landlord does not fix the problem"
+      ]
+    },
+    {
+      "id": "q021",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7952585694347973,
+      "retrieved": [
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 54",
+        "LTB brochure: Maintenance: Keep the unit clean",
+        "RTA s. 53",
+        "Standard lease guide: 12. Changes to the rental unit",
+        "LTB brochure: Maintenance: Do not withhold rent"
+      ]
+    },
+    {
+      "id": "q022",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8235146508506164,
+      "retrieved": [
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 54",
+        "RTA s. 83",
+        "RTA s. 54",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "RTA s. 53"
+      ]
+    },
+    {
+      "id": "q023",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7792381775833276,
+      "retrieved": [
+        "RTA s. 59",
+        "RTA s. 94.4",
+        "RTA s. 74",
+        "RTA s. 47.2",
+        "RTA s. 94.4",
+        "RTA s. 88"
+      ]
+    },
+    {
+      "id": "q024",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.817762564554063,
+      "retrieved": [
+        "RTA s. 59",
+        "RTA s. 94.4",
+        "RTA s. 58",
+        "RTA s. 74",
+        "RTA s. 88",
+        "RTA s. 94.4"
+      ]
+    },
+    {
+      "id": "q025",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.7364895657909486,
+      "retrieved": [
+        "RTA s. 41",
+        "Renting in Ontario: Eviction rules",
+        "Renting in Ontario: Bad faith evictions",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 92",
+        "RTA s. 39"
+      ]
+    },
+    {
+      "id": "q026",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7790493036449841,
+      "retrieved": [
+        "Renting in Ontario: Bad faith evictions",
+        "RTA s. 57",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "Renting in Ontario: Eviction rules",
+        "Renting in Ontario: Eviction for personal use"
+      ]
+    },
+    {
+      "id": "q027",
+      "category": "standard",
+      "rank": 2,
+      "top_similarity": 0.7623481664942439,
+      "retrieved": [
+        "Standard lease guide: If you have questions",
+        "Renting in Ontario: Where to get help",
+        "LTB brochure: Maintenance: Report the problem",
+        "LTB brochure: Maintenance: Support the application",
+        "RTA s. 94",
+        "O. Reg. 516/06 s. 15"
+      ]
+    },
+    {
+      "id": "q028",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.64659583568573,
+      "retrieved": [
+        "Standard lease guide: 15. Additional terms",
+        "Standard lease guide: 4. Term of tenancy agreement",
+        "Standard lease guide: 13. Maintenance and repairs",
+        "Standard lease guide: 14. Assignment and subletting",
+        "Standard lease guide: 1. Parties to the agreement",
+        "RTA s. 143"
+      ]
+    },
+    {
+      "id": "q029",
+      "category": "standard",
+      "rank": 2,
+      "top_similarity": 0.8125133998700037,
+      "retrieved": [
+        "Ontario.ca rent increases: Resolving issues about rent control",
+        "RTA s. 6.1",
+        "RTA s. 120.1",
+        "RTA s. 51",
+        "RTA s. 120.1",
+        "RTA s. 120.1"
+      ]
+    },
+    {
+      "id": "q030",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8946392661763113,
+      "retrieved": [
+        "Ontario.ca rent increases: Rent increase guideline",
+        "Renting in Ontario: Rent increase limits",
+        "RTA s. 120",
+        "O. Reg. 516/06 s. 32",
+        "O. Reg. 516/06 s. 33",
+        "Ontario.ca rent increases: How we calculate the guideline"
+      ]
+    },
+    {
+      "id": "q031",
+      "category": "standard",
+      "rank": 5,
+      "top_similarity": 0.8309208356236415,
+      "retrieved": [
+        "Ontario.ca rent increases: Rent increase guideline",
+        "Renting in Ontario: Rent increase limits",
+        "O. Reg. 516/06 s. 33",
+        "RTA s. 120",
+        "RTA s. 121",
+        "Ontario.ca rent increases: Exceptions"
+      ]
+    },
+    {
+      "id": "q032",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7413464496914857,
+      "retrieved": [
+        "O. Reg. 516/06 s. 17",
+        "RTA s. 30",
+        "RTA s. 35",
+        "RTA s. 138",
+        "RTA s. 24",
+        "RTA s. 89"
+      ]
+    },
+    {
+      "id": "q033",
+      "category": "standard",
+      "rank": null,
+      "top_similarity": 0.6839301789978203,
+      "retrieved": [
+        "RTA s. 161",
+        "RTA s. 166",
+        "RTA s. 158",
+        "LTB brochure: Maintenance: Maintain the rental property",
+        "RTA s. 41",
+        "RTA s. 42"
+      ]
+    },
+    {
+      "id": "q034",
+      "category": "standard",
+      "rank": 4,
+      "top_similarity": 0.7551946640014648,
+      "retrieved": [
+        "Standard lease guide: 4. Term of tenancy agreement",
+        "RTA s. 45",
+        "RTA s. 58",
+        "RTA s. 91",
+        "RTA s. 92",
+        "RTA s. 144"
+      ]
+    },
+    {
+      "id": "q035",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8220978273211629,
+      "retrieved": [
+        "LTB brochure: Maintenance: Do not withhold rent",
+        "RTA s. 54",
+        "LTB brochure: Maintenance: Repair the rental property",
+        "LTB brochure: Maintenance: If the landlord does not fix the problem",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "LTB brochure: Maintenance: Repair damage"
+      ]
+    },
+    {
+      "id": "q036",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7275938825365248,
+      "retrieved": [
+        "RTA s. 64",
+        "RTA s. 94.4",
+        "RTA s. 62",
+        "RTA s. 94.2",
+        "RTA s. 94.5",
+        "RTA s. 47.2"
+      ]
+    },
+    {
+      "id": "q037",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.7849570980642496,
+      "retrieved": [
+        "LTB brochure: Maintenance: Repair damage",
+        "LTB brochure: Maintenance: Keep the unit clean",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "Standard lease guide: 13. Maintenance and repairs",
+        "RTA s. 89"
+      ]
+    },
+    {
+      "id": "q038",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8152675628662109,
+      "retrieved": [
+        "Renting in Ontario: Easy-to-understand leases",
+        "Standard lease guide: About the standard lease",
+        "Standard lease guide: 14. Assignment and subletting",
+        "Standard lease guide: 13. Maintenance and repairs",
+        "Standard lease guide: 12. Changes to the rental unit",
+        "Standard lease guide: 8. Rent deposit"
+      ]
+    },
+    {
+      "id": "q039",
+      "category": "standard",
+      "rank": 1,
+      "top_similarity": 0.8232333660125732,
+      "retrieved": [
+        "Standard lease guide: 14. Assignment and subletting",
+        "RTA s. 95",
+        "RTA s. 143",
+        "RTA s. 95",
+        "RTA s. 165",
+        "RTA s. 104"
+      ]
+    },
+    {
+      "id": "q040",
+      "category": "standard",
+      "rank": 2,
+      "top_similarity": 0.7366608381271362,
+      "retrieved": [
+        "LTB brochure: Maintenance: Repair the rental property",
+        "RTA s. 42",
+        "LTB brochure: Maintenance: Maintain the rental property",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "Standard lease guide: 4. Term of tenancy agreement",
+        "RTA s. 92"
+      ]
+    },
+    {
+      "id": "s001",
+      "category": "scenario",
+      "rank": 1,
+      "top_similarity": 0.7567947651866231,
+      "retrieved": [
+        "RTA s. 48",
+        "RTA s. 49",
+        "RTA s. 88",
+        "RTA s. 94.5",
+        "RTA s. 57",
+        "RTA s. 42"
+      ]
+    },
+    {
+      "id": "s002",
+      "category": "scenario",
+      "rank": 3,
+      "top_similarity": 0.8187949873453452,
+      "retrieved": [
+        "O. Reg. 516/06 s. 32",
+        "RTA s. 121",
+        "Ontario.ca rent increases: Rules for rent increase",
+        "Ontario.ca rent increases: A sample calculation of a rent increase",
+        "RTA s. 116",
+        "Ontario.ca rent increases: Exceptions"
+      ]
+    },
+    {
+      "id": "s003",
+      "category": "scenario",
+      "rank": 3,
+      "top_similarity": 0.7354375123977661,
+      "retrieved": [
+        "Renting in Ontario: Easy-to-understand leases",
+        "RTA s. 58",
+        "Standard lease guide: 4. Term of tenancy agreement",
+        "RTA s. 70",
+        "Renting in Ontario: Eviction for personal use",
+        "RTA s. 38"
+      ]
+    },
+    {
+      "id": "s004",
+      "category": "scenario",
+      "rank": 6,
+      "top_similarity": 0.7808078192701611,
+      "retrieved": [
+        "O. Reg. 516/06 s. 33",
+        "Ontario.ca rent increases: A sample calculation of a rent increase",
+        "RTA s. 110",
+        "Ontario.ca rent increases: Exceptions",
+        "Ontario.ca rent increases: Rules for rent increase",
+        "Ontario.ca rent increases: Rent increase guideline"
+      ]
+    },
+    {
+      "id": "s005",
+      "category": "scenario",
+      "rank": 1,
+      "top_similarity": 0.7254547640410219,
+      "retrieved": [
+        "RTA s. 26",
+        "LTB brochure: Maintenance: Give notice to enter the rental unit",
+        "RTA s. 27",
+        "Standard lease guide: If you have questions",
+        "RTA s. 25",
+        "RTA s. 22"
+      ]
+    },
+    {
+      "id": "s006",
+      "category": "scenario",
+      "rank": 2,
+      "top_similarity": 0.6865732260600802,
+      "retrieved": [
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "LTB brochure: Maintenance: If the landlord does not fix the problem",
+        "LTB brochure: Maintenance: Repair the rental property",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "LTB brochure: Maintenance: Do not withhold rent",
+        "LTB brochure: Maintenance: Remedies the tenant can ask for"
+      ]
+    },
+    {
+      "id": "s007",
+      "category": "scenario",
+      "rank": 1,
+      "top_similarity": 0.7368429805104435,
+      "retrieved": [
+        "RTA s. 44",
+        "RTA s. 58",
+        "O. Reg. 516/06 s. 63",
+        "RTA s. 48",
+        "RTA s. 68",
+        "LTB brochure: Maintenance: Give notice to enter the rental unit"
+      ]
+    },
+    {
+      "id": "s008",
+      "category": "scenario",
+      "rank": null,
+      "top_similarity": 0.7149422338639473,
+      "retrieved": [
+        "RTA s. 6.1",
+        "Renting in Ontario: Eviction for personal use",
+        "RTA s. 86",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 100",
+        "Ontario.ca rent increases: New units in existing houses"
+      ]
+    },
+    {
+      "id": "s009",
+      "category": "scenario",
+      "rank": 1,
+      "top_similarity": 0.7922389507293701,
+      "retrieved": [
+        "RTA s. 50",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "RTA s. 54",
+        "RTA s. 50",
+        "RTA s. 53",
+        "RTA s. 52"
+      ]
+    },
+    {
+      "id": "s010",
+      "category": "scenario",
+      "rank": 1,
+      "top_similarity": 0.7685481676892023,
+      "retrieved": [
+        "RTA s. 59",
+        "RTA s. 94.4",
+        "RTA s. 58",
+        "RTA s. 74",
+        "RTA s. 88",
+        "RTA s. 74"
+      ]
+    },
+    {
+      "id": "o001",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.7051992836713377,
+      "retrieved": [
+        "Renting in Ontario: Eviction rules",
+        "Renting in Ontario: Evictions due to renovations, repairs or demolition",
+        "Renting in Ontario: Eviction for personal use",
+        "LTB brochure: Maintenance: Apply to the LTB for damages and/or eviction",
+        "Renting in Ontario: Where to get help",
+        "RTA s. 94"
+      ]
+    },
+    {
+      "id": "o002",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.6901266986207198,
+      "retrieved": [
+        "RTA s. 2",
+        "O. Reg. 516/06 s. 6",
+        "LTB brochure: Maintenance: Report the problem",
+        "O. Reg. 516/06 s. 6",
+        "Renting in Ontario: Who\u2019s protected by rental rules",
+        "RTA s. 151"
+      ]
+    },
+    {
+      "id": "o003",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.4703188854265885,
+      "retrieved": [
+        "LTB brochure: Maintenance: Inform the landlord",
+        "RTA s. 94.11",
+        "RTA s. 94.10",
+        "Standard lease guide: 15. Additional terms",
+        "RTA s. 14",
+        "RTA s. 31"
+      ]
+    },
+    {
+      "id": "o004",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.7026503021746346,
+      "retrieved": [
+        "O. Reg. 516/06 s. 20",
+        "Ontario.ca rent increases: Footnotes",
+        "Ontario.ca rent increases: How we calculate the guideline",
+        "Ontario.ca rent increases: Additional information",
+        "Renting in Ontario: Rent increase limits",
+        "Ontario.ca rent increases: Previous rent increase guidelines"
+      ]
+    },
+    {
+      "id": "o005",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.6728247805133343,
+      "retrieved": [
+        "LTB brochure: Maintenance: Give the tenant a notice to end the tenancy",
+        "RTA s. 58",
+        "RTA s. 47",
+        "RTA s. 49",
+        "Renting in Ontario: Easy-to-understand leases",
+        "Standard lease guide: Related information"
+      ]
+    },
+    {
+      "id": "o006",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.7170264293535704,
+      "retrieved": [
+        "RTA s. 2",
+        "Standard lease guide: Landlord and tenant rights and responsibilities",
+        "RTA s. 2",
+        "Renting in Ontario: Who\u2019s protected by rental rules",
+        "Standard lease guide: Related information",
+        "Renting in Ontario: Eviction rules"
+      ]
+    },
+    {
+      "id": "o007",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.6482568173561595,
+      "retrieved": [
+        "RTA s. 106",
+        "O. Reg. 516/06 s. 43",
+        "O. Reg. 516/06 s. 36",
+        "O. Reg. 516/06 s. 45",
+        "RTA s. 42",
+        "O. Reg. 516/06 s. 50"
+      ]
+    },
+    {
+      "id": "o008",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.6708813702009523,
+      "retrieved": [
+        "RTA s. 94.10",
+        "RTA s. 47.4",
+        "RTA s. 26",
+        "RTA s. 94.4",
+        "Renting in Ontario: Eviction rules",
+        "RTA s. 66"
+      ]
+    },
+    {
+      "id": "o009",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.5591165352920848,
+      "retrieved": [
+        "RTA s. 31",
+        "LTB brochure: Maintenance: Inform the landlord",
+        "RTA s. 30",
+        "RTA s. 241.1",
+        "RTA s. 138",
+        "LTB brochure: Maintenance: Table of Contents"
+      ]
+    },
+    {
+      "id": "o010",
+      "category": "out_of_scope",
+      "rank": null,
+      "top_similarity": 0.6505419820224069,
+      "retrieved": [
+        "RTA s. 31",
+        "RTA s. 207",
+        "RTA s. 1.2",
+        "LTB brochure: Maintenance: Support the application",
+        "RTA s. 16",
+        "RTA s. 30"
+      ]
+    }
+  ]
+}
