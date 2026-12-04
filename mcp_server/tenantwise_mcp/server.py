@@ -11,6 +11,10 @@ import os
 
 import httpx
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
+
+# Both tools only read public law text through the search API, so they are safe to auto approve.
+READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 
 API_URL = os.environ.get("TENANTWISE_API_URL", "https://api.tenantwise.jeffanojohn.com").rstrip("/")
 
@@ -31,7 +35,7 @@ def _get(path: str, params: dict) -> dict:
     return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def search_tenancy_law(query: str, k: int = 6) -> dict:
     """Search Ontario residential tenancy law. Returns the most relevant passages, each with a
     section reference (for example "RTA s. 116"), a heading path, the official URL, and the text.
@@ -42,7 +46,7 @@ def search_tenancy_law(query: str, k: int = 6) -> dict:
     return data
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY)
 def get_section(section_ref: str) -> dict:
     """Get the full text of one section by its reference exactly as returned by
     search_tenancy_law, for example "RTA s. 48.1"."""
