@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     small_model: str = "claude-haiku-5-5"
     large_model: str = "claude-sonnet-5-5"
     judge_model: str = "claude-sonnet-5-5"
-    max_output_tokens: int = 600
+    max_output_tokens: int = 2000
 
     # Prices in USD per million tokens. Check Anthropic's pricing page and update.
     small_input_price: float = 0.10

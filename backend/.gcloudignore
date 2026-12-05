@@ -1,0 +1,9 @@
+.gcloudignore
+.env
+.venv/
+.models/
+__pycache__/
+.pytest_cache/
+evals/
+ingestion/
+tests/
