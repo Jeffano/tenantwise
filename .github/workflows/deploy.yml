@@ -37,13 +37,14 @@ jobs:
             --allow-unauthenticated \
             --min-instances 0 \
             --max-instances 2 \
+            --max 2 \
             --concurrency 20 \
             --memory 1Gi \
             --cpu 1 \
             --cpu-boost \
             --timeout 60 \
             --set-secrets "ANTHROPIC_API_KEY=anthropic-api-key:latest,DATABASE_URL=database-url:latest,IP_HASH_SALT=ip-hash-salt:latest" \
-            --set-env-vars "^;^ALLOWED_ORIGINS=${{ vars.ALLOWED_ORIGINS }};SCOPE_THRESHOLD=${{ vars.SCOPE_THRESHOLD }}"
+            --set-env-vars "^;^ALLOWED_ORIGINS=${{ vars.ALLOWED_ORIGINS }};DAILY_BUDGET_USD=0.10"
       - name: Smoke test
         run: |
           URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
