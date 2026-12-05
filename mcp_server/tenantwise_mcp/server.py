@@ -16,7 +16,7 @@ from mcp.types import ToolAnnotations
 # Both tools only read public law text through the search API, so they are safe to auto approve.
 READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 
-API_URL = os.environ.get("TENANTWISE_API_URL", "https://api.tenantwise.jeffanojohn.com").rstrip("/")
+API_URL = os.environ.get("TENANTWISE_API_URL", "https://tenantwise-api-629273575210.us-central1.run.app").rstrip("/")
 
 mcp = MCPServer(
     name="tenantwise",
