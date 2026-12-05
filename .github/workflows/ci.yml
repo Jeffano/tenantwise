@@ -84,7 +84,8 @@ jobs:
           path: backend/evals/.cache
           key: eval-cache-${{ hashFiles('backend/app/**', 'backend/evals/golden_set.jsonl') }}
           restore-keys: eval-cache-
-            - name: Full LLM eval (gated)
+      # Skips cleanly when the API key secret is not set, so CI stays free.
+      - name: Full LLM eval (gated)
         if: steps.changes.outputs.llm == 'true'
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
